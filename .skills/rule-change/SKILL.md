@@ -28,7 +28,9 @@ checks:
 - `backend/app/rules.py` — pure rule functions, no database and no clock;
 - `backend/tests/test_boundaries.py` — threshold boundaries;
 - `api/openapi.yaml` — response shape, refusal code, contract version;
-- `frontend/src/view.ts` — a state row per `design/state-map.md`.
+- `design/state-map.md` — a separate row and text for each new `blockReason` or window status;
+- `frontend/src/view.ts` — a state row per `design/state-map.md`;
+- `docs/help/` — if student-facing rules or visible states change.
 
 ## Do not change
 
@@ -51,8 +53,12 @@ checks:
 5. Put the threshold boundary in `backend/tests/test_boundaries.py`: three cases — a second before
    the threshold, exactly at it, a second after. Example: `LEAD_CASES = [(7201, 201), (7200, 201),
    (7199, 409)]`.
-6. If the visible slot state changes, fix the state row in `frontend/src/view.ts` per
-   `design/state-map.md`.
+6. If a new refusal code or window state changes what the user sees, add a separate row in
+   `design/state-map.md` first and update `frontend/src/view.ts` to match (do not merge different
+   `blockReason` values into one label).
+7. For a temporary state (such as closing and reopening a window), check and document edge cases:
+   existing active bookings, reopening back to normal rules, and any unanswered product questions
+   left for the owner.
 
 ## Never
 

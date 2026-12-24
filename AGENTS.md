@@ -59,8 +59,13 @@ pick one yourself — stop and describe the discrepancy in the issue or PR.
   first.
 - Only the server owns time: UTC, no rounding. The UI does not compute bookability or cancellability
   — it reads `Slot.bookable` and `Booking.cancellable` from the response.
+- When `Slot.bookable` is `false`, keep different `Slot.blockReason` causes distinct in
+  `design/state-map.md` and the UI (do not show one generic label for every refusal reason).
+- If a task leaves an important product question unanswered, do not guess the owner's decision:
+  stop and record it as an open question in the proposal or issue.
 - Everything in the repository is in English: code, identifiers, docs, UI copy, `message`
   strings, reglament, specs, product docs. Example data is English too (names, assignments).
+  Exception: course report files in `homework/` may be in Russian when required by the assignment.
 - Do not add out-of-MVP features (waitlist, notifications, grades, auth) — see `docs/product/PRD.md`
   §6. Exception: issues labelled `practice` or `homework`, where the task and acceptance criteria are
   given in the issue text.
