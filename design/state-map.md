@@ -20,6 +20,12 @@ MSK time; the API uses UTC. `{…}` — a value substituted from the data.
   `GET /api/bookings/my` by `slotId`); no action, a link to the booking card.
 - `taken = false`, `bookable = false` — `closed`, “Booking closed”; no action, the legend says “Less
   than 2 hours to the start” (§3.4).
+  > **Known gap:** `frontend/src/view.ts` currently maps every `bookable = false` slot (including
+  > `NO_SHOW_LIMIT`, `TOO_LATE` for already-started slots, and any future window-level booking
+  > pause) to this single `closed` state without checking `slot.blockReason`. Any new reason — such
+  > as temporarily closing a window without cancelling it — MUST get its own row, visual variant,
+  > and reason text here before implementation, distinct from `Window.status = cancelled`, `taken`,
+  > and `TOO_LATE`.
 - after `409 SLOT_TAKEN` on this slot — `lost` (taken and a red outline), “Just taken”;
   re-read the window and drop the selection.
 
